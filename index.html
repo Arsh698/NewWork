@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Word Quiz</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Word Quiz</h1>
+
+  <% if (result) { %>
+    <% if (result === "Correct!") { %>
+      <p>
+        Result:
+        <span class="correct"><%= result %></span>
+      </p>
+    <% } else { %>
+      <p>
+        Result:
+        <span class="incorrect"><%= result %></span>
+      </p>
+
+      <p>
+        Correct definition:
+        <strong><%= correctDefinition %></strong>
+      </p>
+    <% } %>
+  <% } %>
+
+  <p>Score: <%= correctCount %> / <%= totalAsked %></p>
+
+  <% if (finished) { %>
+    <h2>Quiz Finished!</h2>
+    <p>Your final score is <%= correctCount %> out of <%= totalAsked %>.</p>
+    <a href="/">Start Over</a>
+  <% } else { %>
+    <h2>Word: <%= word.word %></h2>
+
+    <form action="/answer" method="POST">
+      <label for="answer">Enter the definition:</label>
+      <input type="text" id="answer" name="answer" required>
+
+      <!-- Hidden fields keep track of progress from page to page -->
+      <input type="hidden" name="index" value="<%= index %>">
+      <input type="hidden" name="correctCount" value="<%= correctCount %>">
+      <input type="hidden" name="totalAsked" value="<%= totalAsked %>">
+
+      <button type="submit">Submit Answer</button>
+    </form>
+  <% } %>
+</body>
+</html>
