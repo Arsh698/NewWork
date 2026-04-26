@@ -5,7 +5,7 @@ app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
 
-// GitHub repository: https://github.com/YOUR-USERNAME/YOUR-REPOSITORY
+// GitHub repository: https://github.com/Arsh698/NewWork.git
 
 const words = [
   {
